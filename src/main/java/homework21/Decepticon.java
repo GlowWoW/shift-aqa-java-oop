@@ -2,7 +2,7 @@ package homework21;
 
 import java.util.Random;
 
-public class Decepticon extends Transformer {
+public class Decepticon extends Transformer implements Action {
     private String teamName = "Десептиконы";
     private final String eyeColor = "Красные";
     private boolean kindness = false;
@@ -17,6 +17,7 @@ public class Decepticon extends Transformer {
         this.kindness = kindness;
     }
 
+    @Override
     public void transform() {
         String[] transformations = {"наземный транспорт", "воздушный транспорт", "оружие", "технику"};
         int index = new Random().nextInt(transformations.length);
@@ -41,5 +42,20 @@ public class Decepticon extends Transformer {
 
     public void setKindness(boolean kindness) {
         this.kindness = kindness;
+    }
+
+    @Override
+    public void fire() {
+        System.out.println(getName() + " is firing");
+    }
+
+    @Override
+    public void charge() {
+        System.out.println(getName() + " is charging");
+    }
+
+    @Override
+    public String toString() {
+        return "Десептикон " + getName() + ", команда:" + teamName + ", глаза:" + eyeColor + ", сторона:" + isKindness();
     }
 }
